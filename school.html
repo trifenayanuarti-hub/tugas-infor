@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGate Pro | Portal Sekolah Digital Modern</title>
+    <style>
+        /* --- CORE DESIGN SYSTEM --- */
+        :root {
+            --school-blue: #2563eb;
+            --school-gold: #f59e0b;
+            --bg-soft: #f8fafc;
+            --text-main: #1e293b;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-soft); color: var(--text-main); scroll-behavior: smooth; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--school-blue); }
+        
+        .nav-links a { text-decoration: none; color: #64748b; margin: 0 15px; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--school-blue); }
+
+        .admin-trigger { cursor: pointer; font-size: 1.2rem; background: #f1f5f9; padding: 8px; border-radius: 50%; border: none; }
+
+        /* --- SEARCH ENGINE --- */
+        .search-hero {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            padding: 80px 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* --- DASHBOARD ANALITIK & FITUR --- */
+        .section { padding: 60px 5%; max-width: 1200px; margin: auto; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border-bottom: 4px solid var(--school-blue);
+            text-align: center;
+        }
+
+        .stat-card h3 { font-size: 2rem; color: var(--school-blue); }
+
+        /* --- STUDY GENERATOR --- */
+        .generator-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+
+        .btn-gen {
+            background: var(--school-gold);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- ARTIKEL & TIPS --- */
+        .article-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .article-content { padding: 20px; }
+        .tag { background: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; }
+
+        /* --- TESTIMONI --- */
+        .testi-box { background: #1e293b; color: white; padding: 60px 5%; text-align: center; border-radius: 30px; margin: 40px 5%; }
+
+        /* --- MODAL LOGIN (TERPISAH) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close-btn { position: absolute; top: 15px; right: 20px; cursor: pointer; font-size: 1.5rem; }
+
+        /* --- FOOTER & KONTAK --- */
+        footer { background: white; padding: 60px 5% 20px; border-top: 1px solid #e2e8f0; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+
+        /* Mobile Friendly */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .search-hero h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🎓 EduGate</div>
+    <nav class="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#analitik">Analitik</a>
+        <a href="#generator">Tools</a>
+        <a href="#artikel">Tips</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
+    <button class="admin-trigger" onclick="openLogin()">🔒</button>
+</header>
+
+<section class="search-hero" id="home">
+    <h1>Cari Materi & Tugas Sekolah</h1>
+    <p>Akses cepat ke ribuan materi pembelajaran Informatika & Sains</p>
+    <div class="search-box">
+        <input type="text" placeholder="Ketik materi (contoh: Hukum Newton, HTML Dasar)..." onkeyup="searchMateri(this.value)">
+    </div>
+</section>
+
+<section class="section" id="analitik">
+    <div style="text-align:center; margin-bottom:40px;">
+        <h2>Analitik Kinerja Sekolah</h2>
+    </div>
+    <div class="grid-3">
+        <div class="stat-card">
+            <h3>98%</h3>
+            <p>Kelulusan Siswa</p>
+        </div>
+        <div class="stat-card">
+            <h3>4.8/5</h3>
+            <p>Rating Kepuasan</p>
+        </div>
+        <div class="stat-card">
+            <h3>24/7</h3>
+            <p>Akses Materi</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="generator" style="background: #edf2f7; border-radius: 40px;">
+    <h2>Study Generator ⚡</h2>
+    <p>Klik tombol untuk mendapatkan kutipan semangat belajar hari ini!</p>
+    <div class="generator-box" id="quote-display">
+        <p>"Pendidikan adalah senjata paling mematikan di dunia." - Nelson Mandela</p>
+    </div>
+    <button class="btn-gen" onclick="generateQuote()" style="margin-top: 15px;">Generate Baru</button>
+</section>
+
+<section class="section" id="artikel">
+    <h2>Tips Edukasi & Bacaan 📚</h2>
+    <div class="grid-3">
+        <div class="article-card">
+            <div style="height:150px; background:#cbd5e1;"></div> <div class="article-content">
+                <span class="tag">Tips Belajar</span>
+                <h4>Cara Cepat Paham Coding</h4>
+                <p>Metode ATM (Amati, Tiru, Modifikasi) untuk belajar web...</p>
+            </div>
+        </div>
+        <div class="article-card">
+            <div style="height:150px; background:#94a3b8;"></div> <div class="article-content">
+                <span class="tag">Informatika</span>
+                <h4>Manfaat AI di Sekolah</h4>
+                <p>Bagaimana kecerdasan buatan membantu tugas harianmu...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="testi-box">
+    <h3>"Platform ini sangat membantu saya mencari referensi tugas informatika hanya dalam hitungan detik!"</h3>
+    <p style="margin-top: 15px; color: var(--school-gold);">- Andi, Siswa Kelas 10</p>
+</div>
+
+<footer id="kontak">
+    <div class="contact-grid">
+        <div>
+            <h4 style="margin-bottom: 15px;">Hubungi Kami</h4>
+            <p>📍 Jl. Edukasi No. 123, Indonesia</p>
+            <p>📞 (021) 555-0192</p>
+            <p>✉️ help@edugate.pro</p>
+        </div>
+        <div>
+            <h4 style="margin-bottom: 15px;">Tautan Cepat</h4>
+            <p>Jadwal Ujian</p>
+            <p>Perpustakaan Digital</p>
+            <p>E-Rapor</p>
+        </div>
+    </div>
+    <center><p>&copy; 2026 EduGate Pro System. Seluruh Hak Cipta Dilindungi.</p></center>
+</footer>
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeLogin()">&times;</span>
+        <h2 style="text-align:center; margin-bottom:20px;">Admin Portal</h2>
+        <input type="text" id="adm-user" placeholder="Username" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px;">
+        <input type="password" id="adm-pass" placeholder="Password" style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ddd; border-radius:8px;">
+        <button class="btn-gen" style="width:100%; background: var(--school-blue);" onclick="checkLogin()">Masuk</button>
+    </div>
+</div>
+
+<script>
+    // Fitur Buka/Tutup Login
+    function openLogin() { document.getElementById('loginModal').style.display = 'flex'; }
+    function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
+
+    // Simulasi Mesin Pencari
+    function searchMateri(val) {
+        if(val.length > 3) {
+            console.log("Mencari: " + val);
+            // Logika pencarian beneran bisa ditaruh di sini
+        }
+    }
+
+    // Study Quote Generator
+    function generateQuote() {
+        const quotes = [
+            '"Belajar adalah investasi terbaik." - Benjamin Franklin',
+            '"Jangan berhenti saat lelah, berhentilah saat selesai."',
+            '"Masa depan adalah milik mereka yang menyiapkannya hari ini."',
+            '"Coding adalah seni berpikir secara logis."',
+            '"Kegagalan hanya mengalahkan mereka yang menyerah."'
+        ];
+        const random = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById('quote-display').innerHTML = `<p>${random}</p>`;
+    }
+
+    // Cek Login
+    function checkLogin() {
+        const u = document.getElementById('adm-user').value;
+        const p = document.getElementById('adm-pass').value;
+        if(u === 'siswa' && p === 'smantizen') {
+            alert('Hai Smantizen');
+            closeLogin();
+        } else {
+            alert('Akses ditolak!');
+        }
+    }
+</script>
+
+</body>
+</html>
